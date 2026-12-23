@@ -15,3 +15,6 @@ class ChatThreadService:
             chat_thread = ChatThread(user_id=user_id, title=title)
             await self.chatThreadRepository.add(chat_thread)
             return chat_thread
+
+    async def list_by_user_id(self, user_id: int) -> list[ChatThread]:
+        return await self.chatThreadRepository.list_by_user_id(user_id)
