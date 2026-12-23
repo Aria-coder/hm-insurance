@@ -28,3 +28,13 @@ async def list_chat_threads(
         service: ChatThreadService = Depends(get_service)
 ):
     return await service.list_by_user_id(user_id)
+
+@router.patch('/{thread_id_}', response_model=ChatThreadResponse)
+async def rename(
+        thread_id_: str,
+        request: ChatThreadCreate,
+        user_id: Annotated[int, Header(alias="X-User-Id")],
+        service: ChatThreadService = Depends(get_service)
+):
+    # 重命名
+    return await service.rename(user_id, thread_id_, request.title)

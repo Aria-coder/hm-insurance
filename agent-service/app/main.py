@@ -1,8 +1,10 @@
 from contextlib import asynccontextmanager
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from starlette.responses import JSONResponse
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
+from app.modules.chat_thread.exceptions import ChatThreadNotFound
 
 # 日志配置
 configure_logging(settings.logging.level)
@@ -29,6 +31,19 @@ app = FastAPI(
     debug=settings.app.debug,
     lifespan=lifespan
 )
+
+# 统一处理异常信息，发现是ChatThreadNotFoundError，返回对应的错误状态码和错误信息
+@app.exception_handler(ChatThreadNotFound)
+def handle_exception(request: Request, exec: Exception):
+    logger.error(f"处理异常，请求路径：{request.url}，异常信息：{exec}")
+    return JSONResponse(
+        status_code=400,
+        content={
+            "code": "CHAT_THREAD_NOT_FOUND",
+            "message":"会话不存在或者不属于当前用户"
+        }
+    )
+
 
 from app.modules.product.router import router as product_router
 from app.modules.chat_thread.router import router as chat_thread_router
