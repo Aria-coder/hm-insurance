@@ -1,3 +1,4 @@
+from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.modules.chat_thread.moduls import ChatThread
 from .exceptions import ChatThreadNotFound
@@ -20,7 +21,7 @@ class ChatThreadService:
     async def list_by_user_id(self, user_id: int) -> list[ChatThread]:
         return await self.chatThreadRepository.list_by_user_id(user_id)
 
-    async def rename(self, user_id: int, id: int, title: str) -> ChatThread:
+    async def rename(self, user_id: int, id: UUID, title: str) -> ChatThread:
         async with self.session.begin():
             # 1. 查询会话，校验会话是否属于当前用户
             chat_thread = await self.chatThreadRepository.required_owner(user_id, id)
@@ -39,3 +40,11 @@ class ChatThreadService:
 
         # 4. 返回结果
         return chat_thread
+
+    async def delete(self, thread_id: UUID, user_id: int) -> None:
+        async with self.session.begin():
+            thread = await self.chatThreadRepository.required_owner(user_id, thread_id)
+            if not thread:
+                raise ChatThreadNotFound
+
+            await self.chatThreadRepository.delete(thread)

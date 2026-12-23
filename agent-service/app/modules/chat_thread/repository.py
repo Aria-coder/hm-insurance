@@ -1,6 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.modules.chat_thread.moduls import ChatThread
+from uuid import UUID
 
 class ChatThreadRepository:
 
@@ -25,9 +26,12 @@ class ChatThreadRepository:
         )
         return threads.all()
 
-    async def required_owner(self, user_id: int, id: int) -> ChatThread:
+    async def required_owner(self, user_id: int, id: UUID) -> ChatThread:
         # 校验指定会话是否属于指定用户
         threads = await self.session.scalar(
             select(ChatThread).where(ChatThread.user_id == user_id, ChatThread.id == id)
         )
         return threads;
+
+    async def delete(self, thread: ChatThread) -> None:
+        await self.session.delete(thread)
