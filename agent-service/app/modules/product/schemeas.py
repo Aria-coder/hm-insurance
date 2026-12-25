@@ -1,8 +1,7 @@
 from decimal import Decimal
-from pydantic import BaseModel, field_validator
+from app.common.schemeas import BaseSchema
 
-
-class ProductResponse(BaseModel):
+class ProductResponse(BaseSchema):
     """保险产品响应结果"""
 
     id: int

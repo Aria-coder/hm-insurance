@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.infra.database import get_session
-from app.modules.product.schemes import ProductResponse
+from app.modules.product.schemeas import ProductResponse
 from app.modules.product.service import ProductService
 from decimal import Decimal
 
@@ -32,14 +32,3 @@ async def list_products(
         premium_min = premium_min,
         limit_per_category = limit_per_category
     )
-
-@router.get("/candidates", response_model=list[ProductResponse])
-async def list_candidates(
-        categories: list[str] = Query(min_length=1, max_length=10),
-        premium_min: Decimal | None = None,
-        limit_per_category: int = 5,
-        service: ProductService = Depends(get_product_service)
-) -> list[ProductResponse]:
-
-    results = await service.list_candidates(categories, premium_min, limit_per_category)
-    return results

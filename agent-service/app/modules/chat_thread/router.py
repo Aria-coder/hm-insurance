@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Header
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.infra.database import get_session
 from app.modules.chat_thread.service import ChatThreadService
-from app.modules.chat_thread.schemes import ChatThreadResponse, ChatThreadCreate
+from app.modules.chat_thread.schemeas import ChatThreadResponse, ChatThreadCreate
 from fastapi import Response, status
 
 router = APIRouter(prefix='/api/v1/chat-threads', tags=['会话管理接口'])

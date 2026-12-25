@@ -1,8 +1,10 @@
 from datetime import datetime
 from uuid import UUID
 from pydantic import BaseModel, Field, field_validator
+from app.common.schemeas import BaseSchema
 
-class ChatThreadCreate(BaseModel):
+
+class ChatThreadCreate(BaseSchema):
     """创建会话请求"""
 
     title: str = Field(default="新会话", min_length=1, max_length=200)
